@@ -41,7 +41,15 @@ async function loadCattle(): Promise<{
         created_at,
         updated_at
       FROM cattle
-      ORDER BY is_featured DESC, created_at DESC, id DESC
+      ORDER BY
+        is_featured DESC,
+        CASE status
+          WHEN 'TERSEDIA' THEN 0
+          WHEN 'TERBOOKING' THEN 1
+          ELSE 2
+        END ASC,
+        created_at DESC,
+        id DESC
     `;
 
     return {

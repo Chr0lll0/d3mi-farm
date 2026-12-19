@@ -332,10 +332,10 @@ export function CattleFormModal({
               />
               <div>
                 <div className="text-xs font-extrabold uppercase text-[#0B2242]">
-                  Tandai Sapi Unggulan
+                  Jadikan Sapi Unggulan
                 </div>
                 <div className="text-[11px] font-medium text-[#0B2242]/75">
-                  Diprioritaskan di urutan paling atas katalog
+                  Diprioritaskan di urutan paling atas katalog (mode Unggulan)
                 </div>
               </div>
             </label>
