@@ -8,6 +8,7 @@ import {
   ImageOff,
   MessageCircle,
   PlayCircle,
+  Scale,
   Search,
   Star,
   X,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/format";
 import type { Cattle, CattleStatus } from "@/lib/types";
 import { CattleDetailModal } from "./CattleDetailModal";
+import { ParallaxLayer } from "./ParallaxLayer";
 import { CattleStatusBadge } from "./StatusBadge";
 
 interface CattleCatalogProps {
@@ -105,11 +107,16 @@ export function CattleCatalog({
   return (
     <section
       id="katalog"
-      className="bg-[#FAF6EE] py-14 sm:py-20 border-b-4 border-[#0B2242]"
+      className="bg-[#FAF6EE] py-12 sm:py-20 border-b-4 border-[#0B2242] overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <ParallaxLayer
+          mode="viewport"
+          speed={0.08}
+          maxOffset={12}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8"
+        >
           <div>
             <div className="inline-block bg-[#A51420] text-[#FAF6EE] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] mb-2">
               Stok Real-Time Kandang
@@ -119,38 +126,38 @@ export function CattleCatalog({
             </h2>
           </div>
           <p className="text-sm sm:text-base font-semibold text-[#0B2242]/80 max-w-lg">
-            Klik kartu sapi untuk melihat detail bobot, umur, status poel, catatan
-            kesehatan, video YouTube kandang, dan tombol pesan langsung via WhatsApp.
+            Pilih sapi untuk melihat detail bobot, umur, status poel, catatan
+            kesehatan, video YouTube kandang, dan pesan langsung via WhatsApp.
           </p>
-        </div>
+        </ParallaxLayer>
 
-        {/* Controls Panel */}
-        <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-4 sm:p-5 mb-8 space-y-4">
+        {/* Mobile-First Controls Panel */}
+        <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-3.5 sm:p-5 mb-6 sm:mb-8 space-y-3 sm:space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-            {/* Search */}
+            {/* Full-Width Search (min-h-[44px]) */}
             <div className="lg:col-span-7 relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B2242]" />
               <input
-                type="text"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari kode sapi atau ras (contoh: D3M-01, Limousin, Simental, PO)..."
-                className="w-full bg-[#FAF6EE] border-2 border-[#0B2242] pl-10 pr-10 py-3 text-sm font-semibold text-[#0B2242] placeholder:text-[#0B2242]/50 focus:outline-none focus:bg-white"
+                placeholder="Cari kode atau ras (mis. D3M-01, Limousin)..."
+                className="w-full min-h-[44px] bg-[#FAF6EE] border-2 border-[#0B2242] pl-10 pr-11 py-2.5 text-sm font-semibold text-[#0B2242] placeholder:text-[#0B2242]/50 focus:outline-none focus:bg-white"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Hapus pencarian"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A51420] hover:text-[#0B2242]"
+                  className="absolute right-0 top-0 h-full min-w-[44px] inline-flex items-center justify-center text-[#A51420] hover:text-[#0B2242] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            {/* Sort */}
-            <div className="lg:col-span-5 flex items-center gap-2 bg-[#FAF6EE] border-2 border-[#0B2242] px-3">
+            {/* Easy-to-Tap Sort Dropdown (min-h-[44px]) */}
+            <div className="lg:col-span-5 flex items-center gap-2 min-h-[44px] bg-[#FAF6EE] border-2 border-[#0B2242] px-3">
               <ArrowUpDown className="h-4 w-4 shrink-0 text-[#A51420]" />
               <label
                 htmlFor="catalog-sort"
@@ -162,7 +169,7 @@ export function CattleCatalog({
                 id="catalog-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full bg-transparent py-3 text-sm font-bold text-[#0B2242] focus:outline-none cursor-pointer"
+                className="w-full min-h-[42px] bg-transparent py-2 text-sm font-bold text-[#0B2242] focus:outline-none cursor-pointer"
               >
                 <option value="featured">Unggulan & Terbaru</option>
                 <option value="price_asc">Harga Termurah → Termahal</option>
@@ -173,9 +180,9 @@ export function CattleCatalog({
             </div>
           </div>
 
-          {/* Status Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap gap-2">
+          {/* Single-Row Horizontally Scrollable Status Filter Tabs */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5">
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar -mx-1 px-1 pb-0.5">
               {filterTabs.map((tab) => {
                 const active = statusFilter === tab.key;
                 return (
@@ -183,7 +190,7 @@ export function CattleCatalog({
                     key={tab.key}
                     type="button"
                     onClick={() => setStatusFilter(tab.key)}
-                    className={`inline-flex items-center gap-2 border-2 border-[#0B2242] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer ${
+                    className={`shrink-0 min-h-[44px] inline-flex items-center gap-2 border-2 border-[#0B2242] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer ${
                       active
                         ? "bg-[#0B2242] text-[#F2DFBA]"
                         : "bg-[#FAF6EE] text-[#0B2242] hover:bg-[#0B2242] hover:text-[#FAF6EE]"
@@ -204,7 +211,7 @@ export function CattleCatalog({
               })}
             </div>
 
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#0B2242]">
+            <div className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-[#0B2242]">
               Menampilkan{" "}
               <span className="font-mono-code text-[#A51420]">
                 {filteredCattle.length}
@@ -217,7 +224,7 @@ export function CattleCatalog({
 
         {/* Database not configured / Error states */}
         {!databaseConfigured ? (
-          <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-8 text-center">
+          <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-6 sm:p-8 text-center">
             <Database className="h-10 w-10 text-[#A51420] mx-auto mb-3" />
             <h3 className="font-display text-2xl font-extrabold uppercase text-[#0B2242]">
               Koneksi Database Belum Diisi
@@ -235,7 +242,7 @@ export function CattleCatalog({
             <p className="text-sm mt-1">{databaseError}</p>
           </div>
         ) : filteredCattle.length === 0 ? (
-          <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-10 text-center">
+          <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-8 sm:p-10 text-center">
             <h3 className="font-display text-3xl font-extrabold uppercase text-[#0B2242]">
               {initialCattle.length === 0
                 ? "Belum Ada Stok Sapi Ditampilkan"
@@ -253,15 +260,15 @@ export function CattleCatalog({
                   setSearchQuery("");
                   setStatusFilter("ALL");
                 }}
-                className="mt-4 inline-flex items-center gap-2 bg-[#0B2242] text-[#F2DFBA] border-2 border-[#0B2242] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider hover:bg-[#A51420] hover:text-[#FAF6EE]"
+                className="mt-4 min-h-[44px] inline-flex items-center gap-2 bg-[#0B2242] text-[#F2DFBA] border-2 border-[#0B2242] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider hover:bg-[#A51420] hover:text-[#FAF6EE] cursor-pointer"
               >
                 Reset Filter
               </button>
             )}
           </div>
         ) : (
-          /* Cattle Grid */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          /* Mobile-First Cattle Grid */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {filteredCattle.map((item) => {
               const waHref = buildWhatsAppOrderUrl(item, whatsappNumber);
               return (
@@ -270,7 +277,7 @@ export function CattleCatalog({
                   className="bg-[#FAF6EE] border-2 border-[#0B2242] flex flex-col justify-between overflow-hidden"
                 >
                   <div>
-                    {/* Photo Header */}
+                    {/* Crisp 4:3 Photo Header */}
                     <button
                       type="button"
                       onClick={() => setSelectedCattle(item)}
@@ -292,7 +299,7 @@ export function CattleCatalog({
                       )}
 
                       {/* Top Bar Overlays */}
-                      <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+                      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
                         <span className="font-mono-code bg-[#0B2242] text-[#F2DFBA] border-2 border-[#F2DFBA] px-2.5 py-0.5 text-xs font-extrabold">
                           {item.code}
                         </span>
@@ -300,7 +307,7 @@ export function CattleCatalog({
                       </div>
 
                       {/* Bottom Overlays */}
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                         {item.is_featured ? (
                           <span className="inline-flex items-center gap-1 bg-[#A51420] text-[#FAF6EE] border-2 border-[#FAF6EE] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
                             <Star className="h-3 w-3 fill-current" />
@@ -318,42 +325,47 @@ export function CattleCatalog({
                       </div>
                     </button>
 
-                    {/* Info Body */}
-                    <div className="p-5 space-y-4">
-                      <div>
-                        <h3 className="font-display text-2xl font-extrabold uppercase text-[#0B2242] leading-tight">
-                          {item.breed}
-                        </h3>
-                        <div className="font-mono-code text-2xl font-extrabold text-[#A51420] mt-1">
-                          {formatRupiah(item.price)}
+                    {/* Clear At-a-Glance Hierarchy Body */}
+                    <div className="p-4 sm:p-5 space-y-3.5">
+                      {/* Code + Breed + Weight */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="font-mono-code text-xs font-extrabold uppercase tracking-wider text-[#0B2242]/70">
+                            KODE {item.code}
+                          </div>
+                          <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase text-[#0B2242] leading-tight mt-0.5">
+                            {item.breed}
+                          </h3>
                         </div>
-                      </div>
-
-                      {/* 3-Column Spec Box */}
-                      <div className="grid grid-cols-3 border-2 border-[#0B2242] bg-[#F2DFBA] divide-x-2 divide-[#0B2242] text-center">
-                        <div className="p-2.5">
-                          <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B2242]/70">
+                        <div className="shrink-0 bg-[#0B2242] text-[#F2DFBA] px-2.5 py-1.5 text-right">
+                          <div className="flex items-center justify-end gap-1 text-[10px] font-bold uppercase tracking-wider text-[#F2DFBA]/80">
+                            <Scale className="h-3 w-3" />
                             Bobot
                           </div>
-                          <div className="font-mono-code text-xs sm:text-sm font-extrabold text-[#0B2242] mt-0.5">
+                          <div className="font-mono-code text-sm sm:text-base font-extrabold leading-tight">
                             {formatWeight(item.weight_kg)}
                           </div>
                         </div>
-                        <div className="p-2.5">
+                      </div>
+
+                      {/* Prominent Price + Secondary Specs */}
+                      <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-3 flex items-center justify-between gap-3">
+                        <div>
                           <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B2242]/70">
-                            Umur
+                            Harga
                           </div>
-                          <div className="text-xs font-extrabold text-[#0B2242] mt-0.5 truncate">
-                            {item.age_months !== null ? `${item.age_months} bln` : "-"}
+                          <div className="font-mono-code text-xl sm:text-2xl font-extrabold text-[#A51420] leading-tight">
+                            {formatRupiah(item.price)}
                           </div>
                         </div>
-                        <div className="p-2.5">
-                          <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B2242]/70">
-                            Poel
+                        <div className="text-right text-[11px] font-extrabold text-[#0B2242] space-y-0.5 shrink-0">
+                          <div>
+                            Umur:{" "}
+                            {item.age_months !== null
+                              ? `${item.age_months} bln`
+                              : "-"}
                           </div>
-                          <div className="text-xs font-extrabold text-[#0B2242] mt-0.5">
-                            {item.is_poel ? "YA" : "BELUM"}
-                          </div>
+                          <div>Poel: {item.is_poel ? "YA" : "BELUM"}</div>
                         </div>
                       </div>
 
@@ -365,24 +377,24 @@ export function CattleCatalog({
                     </div>
                   </div>
 
-                  {/* Card Footer Actions */}
-                  <div className="px-5 pb-5 pt-0 grid grid-cols-12 gap-2.5">
+                  {/* Thumb-Friendly Footer Actions (min-h-[44px]) */}
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0 grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => setSelectedCattle(item)}
-                      className="col-span-7 inline-flex items-center justify-center gap-1.5 bg-[#0B2242] text-[#FAF6EE] border-2 border-[#0B2242] py-3 px-3 text-xs font-extrabold uppercase tracking-wider hover:bg-[#F2DFBA] hover:text-[#0B2242] transition-colors cursor-pointer"
+                      className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#0B2242] text-[#FAF6EE] border-2 border-[#0B2242] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider hover:bg-[#F2DFBA] hover:text-[#0B2242] transition-colors cursor-pointer"
                     >
-                      <Eye className="h-4 w-4" />
-                      Detail Sapi
+                      <Eye className="h-4 w-4 shrink-0" />
+                      Lihat Detail
                     </button>
                     <a
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="col-span-5 inline-flex items-center justify-center gap-1.5 bg-[#A51420] text-[#FAF6EE] border-2 border-[#0B2242] py-3 px-3 text-xs font-extrabold uppercase tracking-wider hover:bg-[#0B2242] transition-colors"
+                      className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#A51420] text-[#FAF6EE] border-2 border-[#0B2242] px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider hover:bg-[#0B2242] transition-colors"
                     >
-                      <MessageCircle className="h-4 w-4" />
-                      Pesan
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      Pesan WA
                     </a>
                   </div>
                 </article>

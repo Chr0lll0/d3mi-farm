@@ -5,6 +5,7 @@ import {
   INSTAGRAM_URL,
   InstagramIcon,
 } from "./InstagramIcon";
+import { ParallaxLayer } from "./ParallaxLayer";
 
 interface LocationSectionProps {
   whatsappNumber?: string;
@@ -17,20 +18,25 @@ export function LocationSection({ whatsappNumber }: LocationSectionProps) {
   );
 
   return (
-    <section id="lokasi" className="bg-[#F2DFBA] py-14 sm:py-20">
+    <section id="lokasi" className="bg-[#F2DFBA] py-14 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
+        <ParallaxLayer mode="viewport" speed={0.07} maxOffset={12} className="mb-8">
           <div className="inline-block bg-[#0B2242] text-[#F2DFBA] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] mb-2">
             Kunjungan & Survei Langsung
           </div>
           <h2 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#0B2242]">
             LOKASI KANDANG WONOSOBO
           </h2>
-        </div>
+        </ParallaxLayer>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Info Panel */}
-          <div className="lg:col-span-5 bg-[#0B2242] text-[#FAF6EE] border-2 border-[#0B2242] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <ParallaxLayer
+            mode="viewport"
+            speed={-0.06}
+            maxOffset={12}
+            className="lg:col-span-5 bg-[#0B2242] text-[#FAF6EE] border-2 border-[#0B2242] p-6 sm:p-8 flex flex-col justify-between space-y-6"
+          >
             <div className="space-y-5">
               <div>
                 <div className="font-display text-3xl font-extrabold uppercase text-[#F2DFBA]">
@@ -115,10 +121,15 @@ export function LocationSection({ whatsappNumber }: LocationSectionProps) {
                 </span>
               </a>
             </div>
-          </div>
+          </ParallaxLayer>
 
           {/* Embedded Google Maps Wonosobo */}
-          <div className="lg:col-span-7 bg-[#FAF6EE] border-4 border-[#0B2242] min-h-[340px] sm:min-h-[420px]">
+          <ParallaxLayer
+            mode="viewport"
+            speed={0.08}
+            maxOffset={14}
+            className="lg:col-span-7 bg-[#FAF6EE] border-4 border-[#0B2242] min-h-[340px] sm:min-h-[420px]"
+          >
             <iframe
               title="Peta Lokasi Kandang D3MI Farm Wonosobo"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.612663963926!2d110.03659619999999!3d-7.5079401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a9700413b9501%3A0x40c23f9acfabc06c!2sD3MI%20Farm%20Wonosobo!5e0!3m2!1sen!2sid!4v1797690462824!5m2!1sen!2sid"
@@ -128,7 +139,7 @@ export function LocationSection({ whatsappNumber }: LocationSectionProps) {
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
-          </div>
+          </ParallaxLayer>
         </div>
       </div>
     </section>

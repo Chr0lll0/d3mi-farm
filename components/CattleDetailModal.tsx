@@ -71,25 +71,25 @@ export function CattleDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B2242]/80 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B2242]/80 p-2 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cattle-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#FAF6EE] border-4 border-[#0B2242] flex flex-col"
+        className="w-full max-w-4xl max-h-[90vh] bg-[#FAF6EE] border-4 border-[#0B2242] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-[#0B2242] text-[#FAF6EE] px-4 sm:px-6 py-4 border-b-4 border-[#A51420]">
-          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-            <span className="font-mono-code bg-[#F2DFBA] text-[#0B2242] px-2.5 py-1 text-xs sm:text-sm font-extrabold">
+        {/* Fixed Top Header — Close button always visible */}
+        <div className="shrink-0 flex items-center justify-between gap-3 bg-[#0B2242] text-[#FAF6EE] px-4 sm:px-6 py-3.5 border-b-4 border-[#A51420]">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="font-mono-code bg-[#F2DFBA] text-[#0B2242] px-2 py-0.5 text-xs sm:text-sm font-extrabold">
               {cattle.code}
             </span>
             <h3
               id="cattle-modal-title"
-              className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide truncate"
+              className="font-display text-xl sm:text-3xl font-extrabold uppercase tracking-wide truncate"
             >
               {cattle.breed}
             </h3>
@@ -99,15 +99,15 @@ export function CattleDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup detail sapi"
-            className="shrink-0 bg-[#A51420] text-[#FAF6EE] border-2 border-[#FAF6EE] p-1.5 hover:bg-[#FAF6EE] hover:text-[#0B2242] transition-colors"
+            className="shrink-0 min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#A51420] text-[#FAF6EE] border-2 border-[#FAF6EE] hover:bg-[#FAF6EE] hover:text-[#0B2242] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-4 sm:p-6 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {/* Scrollable Internal Body */}
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
             {/* Photos */}
             <div className="md:col-span-6 space-y-3">
               <div className="relative aspect-[4/3] w-full bg-[#0B2242] border-2 border-[#0B2242] overflow-hidden flex items-center justify-center">
@@ -143,7 +143,7 @@ export function CattleDetailModal({
                         key={`${photoUrl}-${idx}`}
                         type="button"
                         onClick={() => setSelectedPhoto(photoUrl)}
-                        className={`aspect-square overflow-hidden border-2 bg-[#0B2242] ${
+                        className={`aspect-square overflow-hidden border-2 bg-[#0B2242] cursor-pointer ${
                           isSelected
                             ? "border-[#A51420] ring-2 ring-[#A51420]"
                             : "border-[#0B2242] opacity-80 hover:opacity-100"
@@ -163,13 +163,13 @@ export function CattleDetailModal({
 
             {/* Specifications */}
             <div className="md:col-span-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {/* Price Banner */}
                 <div className="bg-[#F2DFBA] border-2 border-[#0B2242] p-4">
                   <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0B2242]/75">
                     Harga Sapi Kurban
                   </div>
-                  <div className="font-mono-code text-3xl sm:text-4xl font-extrabold text-[#A51420] mt-1">
+                  <div className="font-mono-code text-2xl sm:text-4xl font-extrabold text-[#A51420] mt-1">
                     {formatRupiah(cattle.price)}
                   </div>
                 </div>
@@ -265,7 +265,7 @@ export function CattleDetailModal({
                   href={cattle.video_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#0B2242] text-[#F2DFBA] border-2 border-[#0B2242] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider"
+                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#0B2242] text-[#F2DFBA] border-2 border-[#0B2242] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider"
                 >
                   <PlayCircle className="h-4 w-4" />
                   Tonton Video Eksternal
@@ -275,20 +275,20 @@ export function CattleDetailModal({
           )}
         </div>
 
-        {/* Sticky Footer CTA */}
-        <div className="sticky bottom-0 z-10 bg-[#F2DFBA] border-t-4 border-[#0B2242] px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="text-xs font-bold text-[#0B2242]">
+        {/* Fixed Bottom Sticky CTA Bar — Always accessible on mobile */}
+        <div className="shrink-0 bg-[#F2DFBA] border-t-4 border-[#0B2242] px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="hidden sm:block text-xs font-bold text-[#0B2242]">
             {cattle.status === "TERJUAL"
-              ? "Sapi ini sudah terjual. Hubungi kami untuk rekomendasi sapi dengan spesifikasi serupa."
+              ? "Sapi ini sudah terjual. Hubungi kami untuk rekomendasi sapi serupa."
               : cattle.status === "TERBOOKING"
-                ? "Sapi sedang dalam status terbooking. Konfirmasi ketersediaan atau pilih opsi cadangan via WhatsApp."
+                ? "Sapi sedang terbooking. Konfirmasi ketersediaan via WhatsApp."
                 : "Siap booking DP atau jadwalkan survei langsung ke kandang Wonosobo."}
           </div>
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#A51420] border-2 border-[#0B2242] px-6 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#FAF6EE] hover:bg-[#0B2242] transition-colors"
+            className="min-h-[48px] w-full sm:w-auto inline-flex shrink-0 items-center justify-center gap-2 bg-[#A51420] border-2 border-[#0B2242] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#FAF6EE] hover:bg-[#0B2242] transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             Pesan via WhatsApp
